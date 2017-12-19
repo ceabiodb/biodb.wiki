@@ -1,6 +1,6 @@
-all: vignettes.md
+all: Vignettes.md
 
-vignettes.md: vignettes write-vignettes-page.sh
+Vignettes.md: vignettes write-vignettes-page.sh
 	bash write-vignettes-page.sh $< >$@
 
 vignettes: biodb
