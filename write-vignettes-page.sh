@@ -1,4 +1,4 @@
-outdir=$1
+vignettes_dir=$1
 
 cat <<EOF
 VIGNETTES
@@ -6,6 +6,6 @@ VIGNETTES
 
 EOF
 
-for f in $outdir/*.html ; do
-	echo " * [$f](https://cdn.rawgit.com/wiki/pkrog/biodb/$f)."
+for f in $vignettes_dir/*.html ; do
+	echo " * [$f](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/$(basename $f))."
 done

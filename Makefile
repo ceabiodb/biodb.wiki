@@ -1,12 +1,8 @@
 all: Vignettes.md
 
-Vignettes.md: vignettes write-vignettes-page.sh
-	bash write-vignettes-page.sh $< >$@
-
-vignettes: biodb
-	[ -d $@ ] || mkdir $@
+Vignettes.md: biodb write-vignettes-page.sh
 	cd $< && git pull
-	cp $</inst/doc/*.html $@/
+	bash write-vignettes-page.sh $</inst/doc >$@
 
 biodb:
 	git clone -b master --single-branch https://github.com/pkrog/biodb.git
@@ -14,4 +10,4 @@ biodb:
 clean:
 	$(RM) -r biodb
 
-.PHONY: all vignettes clean
+.PHONY: all clean
