@@ -7,5 +7,5 @@ VIGNETTES
 EOF
 
 for f in $outdir/*.html ; do
-	echo " * [$f]($f)."
+	echo " * [[$f|$f]]."
 done
