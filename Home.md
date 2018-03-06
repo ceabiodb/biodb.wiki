@@ -3,6 +3,11 @@ biodb
 
 *biodb* is an R package for accessing chemical and biological databases.
 
-The current version is *1.0*.
+This package mainly focusses on:
 
-You will find helpful tested examples inside the [Vignettes](Vignettes) section.
+ * Databases access to retrieve entries.
+ * Search for compounds by names or mass.
+ * Search for MS spectra.
+ * MSMS spectra matching.
+
+The current version is *1.0*.
