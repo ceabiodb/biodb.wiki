@@ -1,3 +1,4 @@
+This page has been generated automatically from a package vignette. Please do not edit, since your modifications will later be removed.
 
 # Setting your token
 
