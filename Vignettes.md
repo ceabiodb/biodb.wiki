@@ -12,4 +12,10 @@ vignette(package = 'biodb')
 
 Here are links to all vignettes available in *biodb*:
 
- * [](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/*.html).
+ * [Architedture of biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/arch.html).
+ * [Configuring biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/configure.html).
+ * [Database extraction](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/database-extraction.html).
+ * [Accessing database entries by accession number](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/getting-entry.html).
+ * [Initializing biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/init.html).
+ * [Search MS databases](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/ms-search.html).
+ * [Using an access token](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/token.html).

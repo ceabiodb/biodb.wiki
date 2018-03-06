@@ -18,7 +18,6 @@ Here are links to all vignettes available in *biodb*:
 EOF
 
 for f in $vignettes_dir/*.html ; do
-	rmd_file=$(echo $f | sed 's/\.html$/.Rmd/')
-	title=$(grep VignetteIndexEntry $rmd_file | sed 's/^%.*{\(.*\)}$/\1/')
+	title=$(grep '<title>' $f | sed 's!^.*<title>\(.*\)</title>.*$!\1!')
 	echo " * [$title](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/$(basename $f))."
 done

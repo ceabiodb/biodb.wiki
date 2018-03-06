@@ -3,8 +3,7 @@ BRANCH=release/1.0
 all: Vignettes.md
 
 Vignettes.md: vignettes write-vignettes-page.sh
-	cd $< && git pull
-	bash write-vignettes-page.sh vignettes/* >$@
+	bash write-vignettes-page.sh vignettes >$@
 
 vignettes: biodb
 	mkdir $@
