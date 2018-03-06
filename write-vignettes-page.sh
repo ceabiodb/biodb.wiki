@@ -19,5 +19,5 @@ EOF
 
 for f in $vignettes_dir/*.html ; do
 	title=$(grep '<title>' $f | sed 's!^.*<title>\(.*\)</title>.*$!\1!')
-	echo " * [$title]($f)."
+	echo " * [$title](${f#.html})."
 done
