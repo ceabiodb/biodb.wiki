@@ -19,5 +19,5 @@ EOF
 
 for f in $vignettes_dir/*.html ; do
 	title=$(grep '<title>' $f | sed 's!^.*<title>\(.*\)</title>.*$!\1!')
-	echo " * [$title](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/$(basename $f))."
+	echo " * [$title]($f)."
 done

@@ -12,10 +12,10 @@ vignette(package = 'biodb')
 
 Here are links to all vignettes available in *biodb*:
 
- * [Architedture of biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/arch.html).
- * [Configuring biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/configure.html).
- * [Database extraction](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/database-extraction.html).
- * [Accessing database entries by accession number](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/getting-entry.html).
- * [Initializing biodb](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/init.html).
- * [Search MS databases](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/ms-search.html).
- * [Using an access token](http://htmlpreview.github.io/?https://github.com/pkrog/biodb/blob/master/inst/doc/token.html).
+ * [Architedture of biodb](vignettes/arch.html).
+ * [Configuring biodb](vignettes/configure.html).
+ * [Database extraction](vignettes/database-extraction.html).
+ * [Accessing database entries by accession number](vignettes/getting-entry.html).
+ * [Initializing biodb](vignettes/init.html).
+ * [Search MS databases](vignettes/ms-search.html).
+ * [Using an access token](vignettes/token.html).
