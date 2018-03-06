@@ -12,10 +12,10 @@ vignette(package = 'biodb')
 
 Here are links to all vignettes available in *biodb*:
 
- * [Architedture of biodb](vignettes/arch.html).
- * [Configuring biodb](vignettes/configure.html).
- * [Database extraction](vignettes/database-extraction.html).
- * [Accessing database entries by accession number](vignettes/getting-entry.html).
- * [Initializing biodb](vignettes/init.html).
- * [Search MS databases](vignettes/ms-search.html).
- * [Using an access token](vignettes/token.html).
+ * [Architedture of biodb](vignettes/arch).
+ * [Configuring biodb](vignettes/configure).
+ * [Database extraction](vignettes/database-extraction).
+ * [Accessing database entries by accession number](vignettes/getting-entry).
+ * [Initializing biodb](vignettes/init).
+ * [Search MS databases](vignettes/ms-search).
+ * [Using an access token](vignettes/token).
