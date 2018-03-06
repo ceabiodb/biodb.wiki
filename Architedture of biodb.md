@@ -88,16 +88,4 @@ Different intermediate abstract classes have been created in order to ease parsi
 
 Here is a complete class diagram showing all classes and their relations.
 
-![UML class diagram](class.svg)
-	
-BLABLA
-
-[[class.svg|UML DIAG]]
-
-BLIBLI
-
 ![UML class diagram](class.png)
-
-BLOBLO
-
-[[class.png|UML DIAG]]
