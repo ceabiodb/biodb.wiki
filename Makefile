@@ -2,19 +2,13 @@ BRANCH=release/1.0
 
 all: Vignettes.md
 
-Vignettes.md: vignettes write-vignettes-page.sh
-	bash write-vignettes-page.sh vignettes >$@
-
 vignettes: biodb
-	mkdir $@
-	make -C biodb install
-	make -C biodb vignettes
-	cp $</inst/doc/*.html $@/.
+	for f in $</vignettes/*.Rmd ; do g=$$(grep '^title:' $$f | sed 's/^title: *"\(.*\)"$$/\1/').md ; sed '/^---$$/,/^---$$/d' "$$f" >"$$g" ; done
 
 biodb:
 	git clone -b $(BRANCH) --single-branch https://github.com/pkrog/biodb.git
 
 clean:
-	$(RM) -r biodb vignettes
+	$(RM) -r biodb
 
 .PHONY: all clean
