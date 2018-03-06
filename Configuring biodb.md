@@ -4,7 +4,7 @@
 In this vignette, we will explain how to configure biodb behaviour.
 
 When you create an instance of the `Biodb` class:
-```{r}
+```r
 mybiodb <- biodb::Biodb()
 ```
 You get, by default (i.e.: when not setting `info = FALSE`), a list of configuration setting.
@@ -14,52 +14,52 @@ This configuration setting can be modified either directly inside R with the `Bi
 # BiodbConfig instance
 
 The main way to tune *biodb* to your needs is to use the `BiodbConfig` single instance, accessible through the `biodb` instance:
-```{r}
+```r
 config <- mybiodb$getConfig()
 ```
 
 If you look at the config instance, you will get a list of keys with their current values:
-```{r}
+```r
 config
 ```
 
 # Keys information and value
 
 Get all available configuration keys:
-```{r}
+```r
 config$getKeys()
 ```
 
 Get description of a field:
-```{r}
+```r
 config$getDescription('cache.directory')
 ```
 
 Get a field value:
-```{r}
+```r
 config$get('cache.directory')
 ```
 
 If the field is boolean, you can use the following method instead:
-```{r}
+```r
 if (config$isEnabled('offline')) 'Biodb is running offline.' else 'Biodb is running online.'
 ```
 
 To get a complete of all configuration keys and their description, call:
-```{r}
+```r
 config$listKeys()
 ```
 
 # Setting a value
 
 Set a field value:
-```{r}
+```r
 config$set('cache.directory', '~/my.biodb.cache')
 config$get('cache.directory') # See modifications
 ```
 
 If the field is boolean, you can use the following methods instead:
-```{r}
+```r
 config$enable('offline')    # set to TRUE
 config$disable('offline')   # set to FALSE
 ```
@@ -67,7 +67,7 @@ config$disable('offline')   # set to FALSE
 # Default values
 
 Get field default value:
-```{r}
+```r
 config$getDefaultValue('cache.directory')
 ```
 
@@ -76,6 +76,6 @@ config$getDefaultValue('cache.directory')
 Environment variables can be used to overwrite default values.
 
 To get the name of the environment variable associated with a particular key, call the following method:
-```{r}
+```r
 config$getAssocEnvVar('cache.directory')
 ```

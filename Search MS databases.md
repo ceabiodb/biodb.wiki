@@ -2,7 +2,7 @@
 # Introduction
 
 Create an instance of the `Biodb` class:
-```{r}
+```r
 mybiodb <- biodb::Biodb$new()
 ```
 
@@ -10,7 +10,7 @@ For this vignette, we will use an in-house database, built from a data frame. Th
 We will then use a small custom database, built from Massbank Japan using the *biodb* script **peak-extractor**, specially for the purpose of our examples.
 
 Create the database data frame:
-```{r}
+```r
 header <- c('accession', 'formula',      'ms.mode', 'ms.level', 'peak.mz',  'peak.intensity', 'peak.relative.intensity', 'peak.formula',       'msprecannot',  'msprecmz', 'peak.attr')
 db <- rbind.data.frame(                                                                                                                      
        list('BML80005',  'C12H14N2O2',   'pos',     1,          219.1127765, 373076,          100     ,                       NA_character_,        NA_character_, NA_real_,   NA_character_),
@@ -57,7 +57,7 @@ names(db) <- header
 ```
 
 Create a connector to the MS database:
-```{r}
+```r
 conn <- mybiodb$getFactory()$createConn('mass.csv.file')
 conn$setDb(db)
 conn$setField('peak.mztheo', 'peak.mz')
@@ -70,32 +70,32 @@ This feature is mainly useful for biodb tests purposes.
 You can request a list of M/Z values from MS databases. Depending on the database, the list of M/Z values will be more or less exhaustive.
 
 Getting a list of M/Z values:
-```{r}
+```r
 conn$getMzValues(max.results = 10)
 ```
 
 You can restrict to a certain MS mode:
-```{r}
+```r
 conn$getMzValues(max.results = 10, ms.mode = 'pos')
 ```
 or ask for the peaks to be a precursor peaks:
-```{r}
+```r
 conn$getMzValues(max.results = 10, precursor = TRUE)
 ```
 or even ask for an MS level:
-```{r}
+```r
 conn$getMzValues(max.results = 10, ms.level = 2)
 ```
 
 # Search for spectra containing a peak
 
 Here is how to search for spectra that contain a certain M/Z value:
-```{r}
+```r
 conn$searchMzRange(mz.min = 115, mz.max = 115.1, max.results = 5)
 ```
 
 Another version is available that uses a tolerance instead of a range:
-```{r}
+```r
 conn$searchMzTol(mz = 115, mz.tol = 0.1, mz.tol.unit = 'plain', max.results = 5)
 ```
 You can also set `mz.tol.unit` to `'ppm'`.
@@ -113,12 +113,12 @@ Option        | Default | Description
 
 You can search a match of your MSMS spectrum inside the MSMS spectra of the database.
 First, define the spectrum to match:
-```{r}
+```r
 spectrum <- data.frame(mz = c(286.1456, 287.1488, 288.1514), rel.int = c(999, 158, 18))
 ```
 
 Then search for a match:
-```{r}
+```r
 conn$msmsSearch(spectrum, precursor.mz = 286.1438, mz.tol = 0.1, mz.tol.unit = 'plain', ms.mode = 'pos')
 ```
 A data frame, ordered from highest score to lowest, is returned. It contains the following columns:

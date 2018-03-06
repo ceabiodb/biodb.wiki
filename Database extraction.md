@@ -4,7 +4,7 @@
 It is possible to download whole or part of a database and export it into a csv file.
 
 Create an instance of the `Biodb` class:
-```{r}
+```r
 mybiodb <- biodb::Biodb()
 ```
 
@@ -13,28 +13,28 @@ mybiodb <- biodb::Biodb()
 For this example, we will use the Lipidmaps Structure database.
 
 First, connect to the database:
-```{r}
+```r
 lipids <- mybiodb$getFactory()$getConn('lipidmaps.structure')
 ```
 
 Then get all entry IDs:
-```{r}
+```r
 entry.ids <- lipids$getEntryIds()
 ```
 
 Here we just get two entries, since retrieving them all would take too much time for this example:
-```{r}
+```r
 entries <- mybiodb$getFactory()$getEntry('lipidmaps.structure', id = entry.ids[1:2])
 ```
 
 Transform all entries into a single data frame:
-```{r}
+```r
 df <- mybiodb$entriesToDataframe(entries)
 print(df)
 ```
 
 Export the data frame into a CSV file with R standard function:
-```{r}
+```r
 write.csv(df, file = 'lipidmaps-structure.csv')
 ```
 
@@ -43,32 +43,32 @@ write.csv(df, file = 'lipidmaps-structure.csv')
 We will take for this example the Massbank database, since each entry contains a peaks list stored into a data frame.
 
 First, connect to the database:
-```{r}
+```r
 massbank <- mybiodb$getFactory()$getConn('massbank.jp')
 ```
 
 Get some entry IDs, searching by M/Z value:
-```{r}
+```r
 entry.ids <- massbank$searchMzTol(64, mz.tol = 0.3, max.results = 2)
 ```
 
-```{r}
+```r
 mybiodb$getConfig()$disable('allow.huge.downloads')
 ```
 
 Get all entries:
-```{r}
+```r
 entries <- mybiodb$getFactory()$getEntry('massbank.jp', id = entry.ids)
 ```
 
 Transform all entries into a single data frame:
-```{r}
+```r
 df <- mybiodb$entriesToDataframe(entries, only.atomic = FALSE)
 print(df)
 ```
 The option `only.atomic` controls if only atomic values are put inside the data frame. If set to `TRUE`, then each entry will occupy only one line inside the data frame. If set to `FALSE` and an entry contains a non-atomic value (vector or data frame), then instead of occupying one line in the data frame it will occupy several lines, its atomic values being copied as many time as there are values inside the non-atomic value.
 
 Export the data frame into a CSV file with R standard function:
-```{r}
+```r
 write.csv(df, file = 'massbank.csv')
 ```

@@ -24,20 +24,20 @@ export BIODB_CHEMSPIDER_TOKEN=01234567-89ab-cdef-0123-456789abcdef
 ```
 
 The environment variable is used by the `BiodbConfig` class instance if available. However you can also use the `BiodbConfig` class instance directly:
-```{r}
+```r
 mybiodb <- biodb::Biodb$new()
 mybiodb$getConfig()$set('chemspider.token', '01234567-89ab-cdef-0123-456789abcdef')
 ```
 
 To set the token directly on the DbInfo instance:
-```{r}
+```r
 mybiodb <- biodb::Biodb$new()
 dbsinfo <- mybiodb$getDbsInfo()
 dbsinfo$get('chemspider')$setToken('01234567-89ab-cdef-0123-456789abcdef')
 ```
 
 To set the token when instantiating the connector with the factory:
-```{r}
+```r
 mybiodb <- biodb::Biodb$new()
 factory <- mybiodb$getFactory()
 conn <- factory$createConn('chemspider', token = '01234567-89ab-cdef-0123-456789abcdef')
