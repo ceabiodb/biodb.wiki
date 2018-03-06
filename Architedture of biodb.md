@@ -92,8 +92,4 @@ Here is a complete class diagram showing all classes and their relations.
 	
 BLABLA
 
-![UML class diagram](/class.svg)
-
-BLABLA
-
-[[/class.svg|UML DIAG]]
+[[class.svg|UML DIAG]]
